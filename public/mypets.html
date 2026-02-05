@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Pets | Pet Guardian</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/color.css" rel="stylesheet" />
+    
+    <style>
+      /* Pet Cards Styling */
+      .pet-card {
+        transition: transform 0.2s;
+        border-left: 4px solid #4ecdc4 !important;
+      }
+      .pet-card:hover {
+        transform: translateY(-5px);
+      }
+      .progress {
+        border-radius: 10px;
+      }
+      .progress-bar {
+        border-radius: 10px;
+      }
+      .stat-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+      }
+      .stat-number {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #0d6efd;
+      }
+      .stat-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+      }
+      .empty-state {
+        padding: 3rem 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+      }
+      .pet-image-container {
+        height: 150px;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      .pet-image-container img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+      .action-card {
+        height: 100%;
+      }
+      .action-card .card-body {
+        padding: 1rem;
+      }
+      .level-up-btn {
+        background: linear-gradient(45deg, #ff9f1c, #ff6b6b);
+        border: none;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="images/petguardianlogo.png"
+            class="logo img-fluid"
+            alt="Pet Guardian"
+            style="height: 40px;"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wellnesschallenge.html">
+                Wellness Challenge
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="mypets.html">My Pets</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pets.html">Adopt Pets</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="badges.html">Badges</a>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item me-lg-2">
+              <div id="pointsDisplay" class="text-light">
+                <small>Points:</small>
+                <span class="fw-bold" id="currentPoints">0</span>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a id="profileButton" href="profile.html" class="nav-link">
+                Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a id="logoutButton" href="#" class="nav-link">Logout</a>
+            </li>
+            <li class="nav-item">
+              <a id="loginButton" href="login.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a
+                id="registerButton"
+                href="register.html"
+                class="btn btn-dark btn-sm"
+              >
+                Register
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container py-4 flex-grow-1">
+      <!-- HEADER -->
+      <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold mb-3">🐾 My Virtual Pets</h1>
+        <p class="lead text-muted mb-4">
+          Care for your virtual companions and watch them grow with your wellness journey.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="pets.html" class="btn btn-success btn-lg">
+            ➕ Adopt New Pet
+          </a>
+          <button id="refreshPetsBtn" class="btn btn-outline-primary btn-lg">
+            🔄 Refresh
+          </button>
+          <a href="inventory.html" class="btn btn-info btn-lg">
+            📦 View Inventory
+          </a>
+        </div>
+      </div>
+
+      <!-- WARNING -->
+      <div id="warningCard" class="alert alert-warning alert-dismissible fade show mb-4 d-none" role="alert">
+        <span id="warningText"></span>
+        <button type="button" class="btn-close" onclick="hideWarning()"></button>
+      </div>
+
+      <!-- SUCCESS -->
+      <div id="successCard" class="alert alert-success alert-dismissible fade show mb-4 d-none" role="alert">
+        <span id="successText"></span>
+        <button type="button" class="btn-close" onclick="hideSuccess()"></button>
+      </div>
+
+      <!-- PET STATS -->
+      <div class="row mb-5 g-3">
+        <div class="col-6 col-md-3">
+          <div class="stat-card text-center p-3">
+            <div class="stat-number" id="totalPets">0</div>
+            <div class="stat-label">Total Pets</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card text-center p-3">
+            <div class="stat-number" id="averageLevel">0</div>
+            <div class="stat-label">Avg. Level</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card text-center p-3">
+            <div class="stat-number" id="averageHappiness">0</div>
+            <div class="stat-label">Avg. Happiness</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card text-center p-3">
+            <div class="stat-number" id="totalExp">0</div>
+            <div class="stat-label">Total EXP</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PET LIST -->
+      <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Your Pet Collection</h5>
+          <span class="badge bg-light text-dark" id="petsCount">0 pets</span>
+        </div>
+        <div class="card-body">
+          <div class="row g-4" id="petsList"></div>
+          
+          <!-- EMPTY STATE -->
+          <div id="emptyPetState" class="empty-state text-center py-5 d-none">
+            <div class="display-4 mb-3">🐾</div>
+            <h4>No pets yet</h4>
+            <p class="text-muted mb-4">You haven't adopted any pets yet. Start your collection!</p>
+            <a href="pets.html" class="btn btn-success btn-lg">
+              Browse Available Pets
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARE GUIDE -->
+      <div class="card border-info">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0">💖 Pet Care Guide</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-4">
+            <div class="col-md-3">
+              <div class="d-flex">
+                <div class="me-3">🍖</div>
+                <div>
+                  <h6>Feed Pets</h6>
+                  <p class="small mb-0">Use food items to increase pet happiness.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="d-flex">
+                <div class="me-3">⭐</div>
+                <div>
+                  <h6>Gain EXP</h6>
+                  <p class="small mb-0">Use XP items to help your pets level up.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="d-flex">
+                <div class="me-3">📈</div>
+                <div>
+                  <h6>Level Up</h6>
+                  <p class="small mb-0">When EXP is full, click "Level Up" to advance.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="d-flex">
+                <div class="me-3">🛒</div>
+                <div>
+                  <h6>Buy Items</h6>
+                  <p class="small mb-0">Visit the shop to buy food and XP items.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RENAME MODAL -->
+    <div class="modal fade" id="renameModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">✏️ Rename Pet</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="renamePetId" />
+            <div class="mb-3">
+              <label for="newPetName" class="form-label">New Pet Name</label>
+              <input
+                type="text"
+                id="newPetName"
+                class="form-control"
+                placeholder="Enter a new name for your pet"
+                maxlength="20"
+              />
+              <div class="form-text">Maximum 20 characters</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button type="button" class="btn btn-primary" id="saveRenameBtn">
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <small>Pet Guardian © 2026</small>
+  </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/queryCmds.js"></script>
+    <script src="js/getCurrentURL.js"></script>
+    <script src="js/userNavbarToggle.js"></script>
+    <script src="js/mypets.js"></script>
+    
+    <script>
+      // Make some functions globally accessible
+      function hideWarning() {
+        document.getElementById('warningCard').classList.add('d-none');
+      }
+      
+      function hideSuccess() {
+        document.getElementById('successCard').classList.add('d-none');
+      }
+    </script>
+  </body>
+</html>

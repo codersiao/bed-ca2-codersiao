@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Pet Guardian</title>
+
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/color.css" rel="stylesheet" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="images/petguardianlogo.png"
+            class="logo img-fluid"
+            alt="Pet Guardian"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wellnesschallenge.html">
+                Wellness Challenge
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pets.html">Pets</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="badges.html">Badges</a>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a id="profileButton" href="/profile.html" class="nav-link">
+                Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a id="logoutButton" href="#" class="nav-link">Logout</a>
+            </li>
+            <li class="nav-item">
+              <a id="loginButton" href="/login.html" class="nav-link">
+                Login
+              </a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a
+                id="registerButton"
+                class="btn btn-dark btn-sm"
+                href="/register.html"
+              >
+                Register
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+      <!-- HERO -->
+<!-- HERO -->
+<section class="hero-section text-white">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-md-6">
+        <h1 class="fw-bold mb-3">
+          Care for Your Pets,<br />Care for Yourself
+        </h1>
+        <p class="lead mb-4">
+          Complete wellness challenges, earn points, and raise virtual pets
+          in a fun, gamified experience.
+        </p>
+        
+        <!-- Logged Out: Show Get Started button -->
+        <a id="getStartedBtn" href="/register.html" class="btn btn-light btn-lg me-2">
+          Get Started
+        </a>
+        
+        <!-- Always show View Challenges button -->
+        <a href="/wellnesschallenge.html" class="btn btn-outline-light btn-lg">
+          View Challenges
+        </a>
+        
+        <!-- Logged In: Show Dashboard button instead -->
+        <a id="dashboardBtn" href="/profile.html" class="btn btn-success btn-lg me-2 d-none">
+          🎮 Go to Dashboard
+        </a>
+      </div>
+
+      <div class="col-md-6 text-center">
+        <img
+          src="images/petguardianlogo.png"
+          class="img-fluid hero-logo"
+          alt="Pet Guardian"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- DAILY CHALLENGE -->
+      <section class="daily-challenge py-4">
+        <div class="container">
+          <div class="card text-center">
+            <div class="card-body">
+              <h5 class="card-title">🗓️ Today's Challenge</h5>
+              <p id="dailyChallengeText" class="card-text">
+                Loading challenge...
+              </p>
+              <a
+                href="/wellnesschallenge.html"
+                class="btn btn-primary btn-sm"
+              >
+                Start Challenge
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHALLENGE PREVIEW -->
+      <section class="py-5">
+        <div class="container">
+          <h2 class="text-center mb-4">Available Challenges</h2>
+          <div id="challengeList" class="row"></div>
+
+          <div class="text-center mt-4">
+            <a
+              href="/wellnesschallenge.html"
+              class="btn btn-outline-primary"
+            >
+              View All Challenges
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PETS & BADGES - SIDE BY SIDE -->
+      <section class="py-5 bg-light">
+        <div class="container">
+          <div class="row g-5">
+            <!-- PETS COLUMN -->
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="card-title mb-0">🐾 Adopt a Virtual Pet</h2>
+                    <a href="/pets.html" class="btn btn-outline-secondary btn-sm">
+                      View All Pets
+                    </a>
+                  </div>
+                  <p class="text-muted mb-4">
+                    Unlock and collect pets that grow alongside your wellness journey.
+                    Each pet requires different points to unlock and has unique traits.
+                  </p>
+                  <div id="petList" class="row g-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BADGES COLUMN -->
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="card-title mb-0">🏆 Earn Badges</h2>
+                    <a href="/badges.html" class="btn btn-outline-warning btn-sm">
+                      View All Badges
+                    </a>
+                  </div>
+                  <p class="text-muted mb-4">
+                    Collect badges as you complete challenges and reach milestones.
+                    Each badge represents an achievement in your wellness journey.
+                  </p>
+                  <div id="badgesList" class="row g-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS STATS -->
+      <section class="stats-section py-5">
+        <div class="container">
+          <h2 class="text-center mb-5">📊 Your Progress</h2>
+          <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4">
+              <div class="stat-card p-3">
+                <div class="stat-number display-6 fw-bold" id="totalChallenges">0</div>
+                <div class="stat-label">Challenges Completed</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+              <div class="stat-card p-3">
+                <div class="stat-number display-6 fw-bold" id="totalPoints">0</div>
+                <div class="stat-label">Total Points</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+              <div class="stat-card p-3">
+                <div class="stat-number display-6 fw-bold" id="badgesCount">0</div>
+                <div class="stat-label">Badges Earned</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+              <div class="stat-card p-3">
+                <div class="stat-number display-6 fw-bold" id="currentRank">Beginner</div>
+                <div class="stat-label">Current Rank</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ctaSection" class="cta-section py-5 bg-primary text-white">
+        <div class="container text-center">
+          <h2 class="mb-4">Ready to Start Your Wellness Journey?</h2>
+          <p class="lead mb-4">
+            Join thousands of players improving their wellness while caring for virtual pets.
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="/register.html" class="btn btn-light btn-lg">
+              Sign Up Free
+            </a>
+            <a href="/wellnesschallenge.html" class="btn btn-outline-light btn-lg">
+              Browse Challenges
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+    <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <small>Pet Guardian © 2026</small>
+  </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
+    <script src="js/queryCmds.js"></script>
+    <script src="js/getCurrentURL.js"></script>
+    <script src="js/userNavbarToggle.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>

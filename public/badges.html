@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badges | Pet Guardian</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/color.css" rel="stylesheet" />
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="images/petguardianlogo.png"
+            class="logo img-fluid"
+            alt="Pet Guardian"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wellnesschallenge.html">
+                Wellness Challenge
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pets.html">Pets</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="badges.html">Badges</a>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item me-lg-2">
+              <div id="pointsDisplay" class="text-light">
+                <small>Points:</small>
+                <span class="fw-bold" id="userPoints">0</span>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a id="profileButton" href="profile.html" class="nav-link">
+                Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a id="logoutButton" href="#" class="nav-link">Logout</a>
+            </li>
+            <li class="nav-item">
+              <a id="loginButton" href="login.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a
+                id="registerButton"
+                href="register.html"
+                class="btn btn-dark btn-sm"
+              >
+                Register
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="py-4 flex-grow-1">
+      <div class="container">
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+          <h1 class="display-5 fw-bold mb-3">🏆 Your Badges</h1>
+          <p class="lead text-muted mb-4">
+            Collect badges by completing challenges and reaching milestones.
+          </p>
+        </div>
+
+        <!-- WARNING -->
+        <div id="warningCard" class="alert alert-warning alert-dismissible fade show mb-4 d-none" role="alert">
+          <span id="warningText"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- BADGES STATS -->
+        <div class="row mb-4 g-3">
+          <div class="col-6 col-md-3">
+            <div class="stat-card text-center p-3">
+              <div class="stat-number" id="totalBadges">0</div>
+              <div class="stat-label">Total Badges</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card text-center p-3">
+              <div class="stat-number" id="earnedBadges">0</div>
+              <div class="stat-label">Earned</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card text-center p-3">
+              <div class="stat-number" id="progressBadges">0</div>
+              <div class="stat-label">In Progress</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card text-center p-3">
+              <div class="stat-number" id="lockedBadges">0</div>
+              <div class="stat-label">Locked</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="row mb-4">
+          <div class="col-md-6 mb-2">
+            <div class="input-group">
+              <span class="input-group-text">🔍</span>
+              <input type="text" id="searchInput" class="form-control" placeholder="Search badges..." />
+            </div>
+          </div>
+          <div class="col-md-3 mb-2">
+            <div class="input-group">
+              <span class="input-group-text">🏷️</span>
+              <select id="categoryFilter" class="form-select">
+                <option value="">All Categories</option>
+                <option value="challenge">Challenges</option>
+                <option value="pet">Pets</option>
+                <option value="streak">Streaks</option>
+                <option value="points">Points</option>
+                <option value="social">Social</option>
+                <option value="special">Special</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3 mb-2">
+            <div class="input-group">
+              <span class="input-group-text">📊</span>
+              <select id="statusFilter" class="form-select">
+                <option value="">All Status</option>
+                <option value="earned">Earned</option>
+                <option value="locked">Locked</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALL BADGES -->
+        <div class="card border-0 shadow-sm mb-5">
+          <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <div>
+              <h5 class="mb-0">🏆 All Badges</h5>
+              <small class="opacity-75" id="badgesCount">Showing 0 badges</small>
+            </div>
+            <button id="refreshBadgesBtn" class="btn btn-light btn-sm">
+              🔄 Refresh
+            </button>
+          </div>
+          <div class="card-body">
+            <div id="badgesList" class="row g-4"></div>
+            
+            <!-- EMPTY STATE -->
+            <div id="emptyBadgesState" class="empty-state text-center py-5 d-none">
+              <div class="display-4 mb-3">🏆</div>
+              <h4>No badges available</h4>
+              <p class="text-muted">Complete challenges to unlock badges!</p>
+            </div>
+
+            <!-- NO RESULTS STATE -->
+            <div id="noResultsState" class="empty-state text-center py-5 d-none">
+              <div class="display-4 mb-3">🔍</div>
+              <h4>No matching badges found</h4>
+              <p class="text-muted">Try changing your search or filter criteria.</p>
+            </div>
+
+            <!-- LOADING STATE -->
+            <div id="loadingState" class="text-center py-5">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="text-muted mt-3">Loading badges...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BADGE DETAIL MODAL -->
+    <div class="modal fade" id="badgeDetailModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" id="badgeModalHeader">
+            <h5 class="modal-title" id="badgeModalTitle">Badge Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body text-center">
+            <div class="display-1 mb-3" id="badgeModalEmoji">🏆</div>
+            <h4 id="badgeModalName">Loading...</h4>
+            
+            <div class="badge-status mb-3">
+              <span class="badge" id="badgeModalStatus">Loading...</span>
+            </div>
+            
+            <div id="badgeModalDescription" class="mb-4">
+              <!-- Description will be loaded here -->
+            </div>
+            
+            <div id="badgeRequirements" class="mb-4">
+              <!-- Requirements will be loaded here -->
+            </div>
+            
+            <div id="badgeRewards" class="alert alert-success">
+              <!-- Rewards will be loaded here -->
+            </div>
+            
+            <div id="badgeEarnedDate" class="text-muted small">
+              <!-- Earned date will be loaded here -->
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <small>Pet Guardian © 2026</small>
+  </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/queryCmds.js"></script>
+    <script src="js/getCurrentURL.js"></script>
+    <script src="js/userNavbarToggle.js"></script>
+    <script src="js/badges.js"></script>
+  </body>
+</html>

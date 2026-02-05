@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Pet Guardian</title>
+
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/color.css" rel="stylesheet" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="images/petguardianlogo.png"
+            class="logo img-fluid"
+            alt="Pet Guardian"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wellnesschallenge.html">
+                Wellness Challenge
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pets.html">Pets</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="badges.html">Badges</a>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a id="profileButton" href="/profile.html" class="nav-link active">
+                Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a id="logoutButton" href="#" class="nav-link">Logout</a>
+            </li>
+            <li class="nav-item">
+              <a id="loginButton" href="/login.html" class="nav-link">
+                Login
+              </a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a
+                id="registerButton"
+                class="btn btn-dark btn-sm"
+                href="/register.html"
+              >
+                Register
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+      <div class="container py-5">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <!-- Profile Header -->
+            <div class="text-center mb-5">
+              <div class="avatar-circle mb-3 mx-auto" style="width: 80px; height: 80px; background: #667eea; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold;">
+                <span id="avatarInitial">U</span>
+              </div>
+              <h2>My Profile</h2>
+              <p class="text-muted">Manage your wellness journey</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+              <div class="col-md-3 mb-3">
+                <div class="card text-center">
+                  <div class="card-body">
+                    <div class="display-6 mb-2">⭐</div>
+                    <div class="fs-4 fw-bold" id="profilePoints">0</div>
+                    <div class="text-muted">Points</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="card text-center">
+                  <div class="card-body">
+                    <div class="display-6 mb-2">🏆</div>
+                    <div class="fs-4 fw-bold" id="profileBadges">0</div>
+                    <div class="text-muted">Badges</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="card text-center">
+                  <div class="card-body">
+                    <div class="display-6 mb-2">🎯</div>
+                    <div class="fs-4 fw-bold" id="profileChallenges">0</div>
+                    <div class="text-muted">Challenges</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="card text-center">
+                  <div class="card-body">
+                    <div class="display-6 mb-2">🐾</div>
+                    <div class="fs-4 fw-bold" id="profilePets">0</div>
+                    <div class="text-muted">Pets</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Info -->
+          <div class="row">
+            <div class="col-12 mb-4">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title mb-4">Account Information</h5>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label class="form-label text-muted">Username</label>
+                        <div class="fw-bold" id="profileUsername">-</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label text-muted">Email</label>
+                        <div class="fw-bold" id="profileEmail">-</div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label class="form-label text-muted">Role</label>
+                        <div>
+                          <span class="badge bg-primary" id="profileRole">-</span>
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label text-muted">Member Since</label>
+                        <div class="fw-bold" id="profileCreated">-</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+            <!-- Recent Badges -->
+            <div class="card mb-4">
+              <div class="card-body">
+                <h5 class="card-title mb-4">Recent Badges</h5>
+                <div class="row" id="recentBadges">
+                  <div class="col-12">
+                    <p class="text-muted">No badges earned yet</p>
+                  </div>
+                </div>
+                <div class="text-center mt-3">
+                  <a href="badges.html" class="btn btn-outline-primary btn-sm">
+                    View All Badges
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title mb-4">Actions</h5>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="wellnesschallenge.html" class="btn btn-primary">
+                    Start a Challenge
+                  </a>
+                  <a href="pets.html" class="btn btn-outline-primary">
+                    View My Pets
+                  </a>
+                  <a href="leaderboard.html" class="btn btn-outline-primary">
+                    View Leaderboard
+                  </a>
+                  <button id="logoutBtn" class="btn btn-outline-danger">
+                    Logout
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <small>Pet Guardian © 2026</small>
+  </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script src="js/queryCmds.js"></script>
+    <script src="js/getCurrentURL.js"></script>
+    <script src="js/userNavbarToggle.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>

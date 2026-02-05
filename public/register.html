@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/color.css" rel="stylesheet" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="images/petguardianlogo.png"
+            class="logo img-fluid"
+            alt="Pet Guardian"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wellnesschallenge.html">
+                Wellness Challenge
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pets.html">Pets</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="badges.html">Badges</a>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a id="profileButton" href="/profile.html" class="nav-link">
+                Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a id="logoutButton" href="#" class="nav-link">Logout</a>
+            </li>
+            <li class="nav-item">
+              <a id="loginButton" href="/login.html" class="nav-link">
+                Login
+              </a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a
+                id="registerButton"
+                class="btn btn-dark btn-sm"
+                href="/register.html"
+              >
+                Register
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+      <div class="container py-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <div class="card shadow">
+              <div class="card-body p-4">
+                <h3 class="mb-3 text-center">Register</h3>
+
+                <form id="signupForm">
+                  <div class="mb-3">
+                    <input
+                      type="text"
+                      id="username"
+                      class="form-control"
+                      placeholder="Username"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <input
+                      type="email"
+                      id="email"
+                      class="form-control"
+                      placeholder="Email"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <input
+                      type="password"
+                      id="password"
+                      class="form-control"
+                      placeholder="Password"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-4">
+                    <input
+                      type="password"
+                      id="confirmPassword"
+                      class="form-control"
+                      placeholder="Confirm Password"
+                      required
+                    />
+                  </div>
+
+                  <button type="submit" class="btn btn-primary w-100">
+                    Register
+                  </button>
+                </form>
+
+                <!-- Warning -->
+                <div
+                  id="warningCard"
+                  class="card border-danger mt-3 d-none"
+                >
+                  <div class="card-body text-danger text-center">
+                    <p id="warningText" class="m-0"></p>
+                  </div>
+                </div>
+
+                <div class="text-center mt-3">
+                  <small class="text-muted">
+                    Already have an account? 
+                    <a href="login.html" class="text-decoration-none">
+                      Login here
+                    </a>
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <small>Pet Guardian © 2026</small>
+  </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script src="js/queryCmds.js"></script>
+    <script src="js/getCurrentURL.js"></script>
+    <script src="js/userNavbarToggle.js"></script>
+    <script src="js/registerUser.js"></script>
+  </body>
+</html>

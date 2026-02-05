@@ -1,0 +1,236 @@
+:root {
+    --custom-color: #2F8F83;
+    --custom-color-darker: #246E65;     
+    --custom-color-light: #BFEDE6;      
+    --custom-color-rgb: 47, 143, 131;
+    --custom-color-light-rgb: 191, 237, 230;
+    --custom-text-color: #ffffff;
+}
+
+
+.accordion {
+    --bs-accordion-btn-focus-border-color: var(--custom-color-light);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem var(--custom-color-light);
+    --bs-accordion-active-bg: var(--custom-color-light);
+    --bs-accordion-active-color: var(--custom-color-darker);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--custom-color);
+    --bs-btn-border-color: var(--custom-color);
+    --bs-btn-hover-bg: var(--custom-color-darker);
+    --bs-btn-hover-border-color: var(--custom-color-darker);
+    --bs-btn-active-bg: var(--custom-color-light);
+    --bs-btn-active-border-color: var(--custom-color-light);
+    --bs-btn-disabled-bg: var(--bs-success-rgb);
+    --bs-btn-disabled-border-color: var(--bs-success-rgb);
+}
+
+.bg-primary {
+    --bs-bg-opacity: 1;
+    background-color: rgba(var(--custom-color-rgb), var(--bs-bg-opacity))!important;
+}
+
+.form-check-input:checked {
+    background-color: var(--custom-color);
+    border-color: var(--custom-color);
+}
+
+.form-control:focus,
+.form-check-input:focus {
+    border-color: rgba(var(--custom-color-light-rgb), 0.8);
+    box-shadow: 0 0 0 4px rgba(var(--custom-color-light-rgb), 0.6);
+}
+
+footer {
+    color: var(--custom-text-color);
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #fd0d0d, #0b5ed7);
+  padding: 80px 0;
+}
+
+.hero-section h1,
+.hero-section p {
+  color: #ffffff;
+}
+
+.hero-logo {
+  max-width: 320px;
+}
+
+.min-vh-50 {
+  min-height: 50vh;
+}
+
+
+.challenge-card {
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.challenge-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.challenge-points {
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+.pet-game-section {
+  background-color: #f8f9fa;
+}
+
+.pet-card {
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.pet-card.locked {
+  opacity: 0.6;
+}
+
+.player-snapshot {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.player-snapshot strong {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.player-snapshot div {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.badge-card {
+  transition: transform 0.3s;
+  border: 2px solid transparent;
+}
+.badge-card:hover {
+  transform: translateY(-5px);
+}
+.badge-card.locked {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+.badge-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+/* Pets & Badges Side-by-Side Section */
+.pets-badges-section .card {
+  border: 1px solid #e9ecef;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.pets-badges-section .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.pets-badges-section .card-title {
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+.pets-badges-section .pets-column {
+  border-right: 2px solid #e9ecef;
+}
+
+/* Update pet and badge card styles for side-by-side layout */
+.pet-card-side {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+  height: 100%;
+}
+
+.pet-card-side:hover {
+  transform: translateY(-5px);
+  border-color: #198754;
+  box-shadow: 0 5px 15px rgba(25, 135, 84, 0.1);
+}
+
+.pet-icon-side {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-card-side {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+  height: 100%;
+}
+
+.badge-card-side:hover {
+  transform: translateY(-5px);
+  border-color: #ffc107;
+  box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+}
+
+.badge-card-side.locked {
+  opacity: 0.6;
+  filter: grayscale(0.7);
+}
+
+.badge-icon-side {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 992px) {
+  .pets-badges-section .row > div {
+    margin-bottom: 2rem;
+  }
+  
+  .pets-badges-section .pets-column {
+    border-right: none;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .badge-icon-side {
+    font-size: 2rem;
+    height: 50px;
+  }
+  
+  .pet-icon-side {
+    font-size: 2.5rem;
+    height: 60px;
+  }
+  
+  .badge-card-side,
+  .pet-card-side {
+    padding: 1rem;
+  }
+}
